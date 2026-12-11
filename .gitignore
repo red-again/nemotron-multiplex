@@ -1,0 +1,9 @@
+# secrets and local state: never commit
+*.key
+.env
+*.token
+*.readback.yaml
+*backup*
+suspended.yaml
+install.log
+lab-logs/
