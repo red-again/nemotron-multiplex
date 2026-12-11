@@ -1,0 +1,8 @@
+rules:
+- https:
+    hostnames: ["integrate.api.nvidia.com"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Bearer "
+        credentialUri: ate-secret://k8s.io/default/nemotron-secrets/nvidia-key/token

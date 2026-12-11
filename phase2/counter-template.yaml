@@ -1,0 +1,27 @@
+metadata:
+  atespace: lab-dev
+  name: dev-counter
+workerSelector:
+  matchLabels:
+    workload: counter
+containers:
+- name: counter
+  image: localhost:5001/counter@sha256:53d85d76a77294a169d51f39d8ae93d5ac9e9a7ed4d5d0317661f69c22b28af9
+  command:
+  - /ko-app/counter
+  wakeupProbe:
+    httpGet:
+      path: /readyz
+      port: 80
+  volumeMounts:
+  - name: data
+    mountPath: /home/counter
+resources:
+  limits:
+    cpuMillicores: "300"
+    memoryBytes: "536870912"   # 512 Mi
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY
+volumes:
+- name: data
+  durableDir: {}

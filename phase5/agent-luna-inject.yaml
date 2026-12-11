@@ -1,0 +1,34 @@
+metadata:
+  atespace: nemotron-demo
+  name: agent-luna-inject
+workerSelector:
+  matchLabels:
+    workload: nemotron
+containers:
+- name: agent
+  image: ${AGENT_IMAGE}
+  env:
+  - {name: AGENT_NAME, value: "luna2"}
+  - {name: MODEL, value: "${MODEL_ID}"}
+  - {name: INTERVAL, value: "20"}
+  - {name: SSL_CERT_FILE, value: "/run/ate/egress-trust-bundle/trust-bundle.pem"}
+  volumeMounts:
+  - name: system-info
+    mountPath: /run/ate
+  wakeupProbe:
+    httpGet: {path: /readyz, port: 80}
+volumes:
+- name: system-info
+  systemInfo:
+    dataSources:
+    - trustBundle:
+        names:
+        - egress-mitm.ate.dev
+        - system-roots.ate.dev
+        path: egress-trust-bundle/trust-bundle.pem
+resources:
+  limits:
+    cpuMillicores: 400
+    memoryBytes: 268435456
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

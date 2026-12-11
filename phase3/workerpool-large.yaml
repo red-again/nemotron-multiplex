@@ -1,0 +1,16 @@
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: nemotron-large
+  namespace: nemotron-demo
+  labels:
+    workload: nemotron-large     # its own label, so small agents never land here
+spec:
+  replicas: 1
+  workerImage: localhost:5001/ateworker-gvisor@sha256:36718481b2d7ac8aa3cf9585ed0aed280c88a5b58c39f0c0137b13d9bc316014
+  sandboxClasses:
+  - name: gvisor
+  template:
+    resources:
+      limits:   {cpu: "2",  memory: 1Gi}
+      requests: {cpu: 250m, memory: 1Gi}

@@ -1,0 +1,22 @@
+metadata:
+  atespace: nemotron-demo
+  name: agent-luna-small
+workerSelector:
+  matchLabels:
+    workload: nemotron
+containers:
+- name: agent
+  image: ${AGENT_IMAGE}
+  env:
+  - {name: AGENT_NAME, value: "luna"}
+  - {name: MODEL, value: "${MODEL_ID}"}
+  - {name: INTERVAL, value: "20"}
+  - {name: NVIDIA_API_KEY, value: "${NVIDIA_API_KEY}"}
+  wakeupProbe:
+    httpGet: {path: /readyz, port: 80}
+resources:
+  limits:
+    cpuMillicores: 400
+    memoryBytes: 268435456
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

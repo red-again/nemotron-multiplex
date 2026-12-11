@@ -1,0 +1,4 @@
+rules:
+- tlsPassthrough:
+    hostnames: ["integrate.api.nvidia.com"]
+    ports: {numbers: [443]}

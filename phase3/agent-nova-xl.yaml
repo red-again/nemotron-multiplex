@@ -1,0 +1,22 @@
+metadata:
+  atespace: nemotron-demo
+  name: agent-nova-xl
+workerSelector:
+  matchLabels:
+    workload: nemotron-large
+containers:
+- name: agent
+  image: ${AGENT_IMAGE}
+  env:
+  - {name: AGENT_NAME, value: "nova"}
+  - {name: MODEL, value: "${MODEL_ID}"}
+  - {name: INTERVAL, value: "20"}
+  - {name: NVIDIA_API_KEY, value: "${NVIDIA_API_KEY}"}
+  wakeupProbe:
+    httpGet: {path: /readyz, port: 80}
+resources:
+  limits:
+    cpuMillicores: 1200
+    memoryBytes: 536870912
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY
